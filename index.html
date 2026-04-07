@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembentangan Peraturan dan Amalan Terbaik PPP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0e7490', // Cyan 700 - Medical trust color
+                        secondary: '#0284c7', // Sky 600
+                        accent: '#f59e0b', // Amber 500
+                        danger: '#e11d48', // Rose 600
+                        success: '#16a34a', // Green 600
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #cbd5e1; /* Background outside slide */
+            background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        /* A4 Landscape Ratio: ~ 1.414:1 (297mm x 210mm) */
+        .presentation-container {
+            width: 100%;
+            max-width: 1122px; 
+            aspect-ratio: 1.414 / 1;
+            max-height: 95vh;
+            background: #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.95);
+            display: flex;
+            flex-direction: column;
+            padding-top: 5rem; /* Space for Header */
+            padding-bottom: 4rem; /* Space for Footer */
+            background-color: #ffffff;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* Persistent Header & Footer */
+        .persistent-header {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5rem;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .persistent-footer {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5rem;
+            z-index: 50;
+            font-size: 0.95rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .header-logo img {
+            height: 55px;
+            object-fit: contain;
+            background-color: white;
+            padding: 2px;
+            border-radius: 6px;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0e7490;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Content Area */
+        .slide-content {
+            padding: 1.5rem 3.5rem;
+            flex-grow: 1;
+            overflow-y: auto; /* Enable scroll if content is too large */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Custom Scrollbar for slide content */
+        .slide-content::-webkit-scrollbar { width: 6px; }
+        .slide-content::-webkit-scrollbar-track { background: #f1f5f9; }
+        .slide-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            line-height: 1.2;
+        }
+        
+        .section-title i {
+            color: #0e7490;
+            background: #e0f2fe;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Infographic Components */
+        .info-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.2s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #0e7490;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.75rem;
+        }
+
+        .metric-box {
+            background: #f0fdfa;
+            border: 2px dashed #0d9488;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #0d9488;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .citation {
+            color: #475569;
+            font-style: italic;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 2.5rem;
+            z-index: 60;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-nav {
+            background: #0e7490;
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: #0891b2;
+            transform: scale(1.1);
+        }
+
+        .btn-nav:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 5rem;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            z-index: 40;
+            transition: width 0.3s ease;
+        }
+        
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+        ul.custom-list li::before {
+            content: '\f054';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #0e7490;
+            font-size: 1rem;
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        .bg-image-cover {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .bg-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container" id="presentation">
+        
+        <!-- Persistent Header -->
+        <div class="persistent-header">
+            <div class="header-logo">
+                <img src="https://i0.wp.com/sebenarnya.my/wp-content/uploads/2017/06/Logo-KKM-e1518677887552.jpg?fit=400%2C216&ssl=1" alt="Logo KKM">
+                <div class="flex flex-col">
+                    <span class="font-bold text-slate-800 text-lg leading-tight">Jabatan Kesihatan Negeri Kedah</span>
+                    <span class="text-sm text-slate-500 font-bold">Kementerian Kesihatan Malaysia</span>
+                </div>
+            </div>
+            <div class="header-title tracking-wider">Peraturan & Amalan Terbaik PPP</div>
+        </div>
+
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- Persistent Footer -->
+        <div class="persistent-footer">
+            <div class="flex items-center gap-6">
+                <span><i class="fa-solid fa-user-doctor text-primary mr-2 text-lg"></i> Dr. Ahmad Hanis bin Ahmad Shushami</span>
+                <span><i class="fa-solid fa-building-user text-primary mr-2 text-lg"></i> Unit Kesihatan Pekerjaan & Alam Sekitar</span>
+            </div>
+            <div class="mr-28 font-bold text-primary text-lg" id="slideCounter">Slaid 1 / 17</div>
+        </div>
+
+        <!-- SLIDE 1: Cover -->
+        <div class="slide active bg-image-cover" style="background-image: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80&w=1920');" id="slide1">
+            <div class="bg-overlay"></div>
+            <div class="relative z-10 flex flex-col justify-center items-center h-full text-center px-12">
+                <div class="bg-white p-5 rounded-full shadow-2xl mb-6 border-4 border-primary/20">
+                    <i class="fa-solid fa-shield-heart text-7xl text-primary"></i>
+                </div>
+                <h2 class="text-5xl font-black text-primary mb-6 leading-tight drop-shadow-sm">PERATURAN DAN AMALAN TERBAIK<br>PUSAT PEMULIHAN PERSENDIRIAN (PPP)</h2>
+                
+                <div class="bg-white/95 backdrop-blur-md border border-slate-200 p-8 rounded-2xl shadow-xl w-full max-w-4xl mt-4 grid grid-cols-2 gap-6 text-left">
+                    <div>
+                        <p class="text-base text-slate-500 font-bold uppercase mb-2">Disediakan Untuk:</p>
+                        <p class="font-bold text-slate-800 text-lg"><i class="fa-solid fa-building-shield text-primary w-6"></i> Agensi Antidadah Kebangsaan (AADK) Kedah</p>
+                    </div>
+                    <div>
+                        <p class="text-base text-slate-500 font-bold uppercase mb-2">Penceramah / Pembentang:</p>
+                        <p class="font-bold text-slate-800 text-lg"><i class="fa-solid fa-stethoscope text-primary w-6"></i> Dr. Ahmad Hanis bin Ahmad Shushami</p>
+                        <p class="text-base text-slate-600 font-medium ml-7">Pakar Perubatan Kesihatan Awam</p>
+                    </div>
+                    <div class="col-span-2 border-t border-slate-200 pt-5 mt-2">
+                        <p class="text-base text-slate-500 font-bold uppercase mb-2">Butiran Program:</p>
+                        <p class="font-bold text-slate-800 text-lg mb-1"><i class="fa-solid fa-calendar-check text-primary w-6"></i> Libat Urus Pengurusan & Penyeliaan PPP (April 2026)</p>
+                        <p class="font-bold text-slate-800 text-lg"><i class="fa-solid fa-location-dot text-primary w-6"></i> Dewan Inspin, Masjid Sultanah Bahiyah, Alor Setar</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-2 right-2 text-dark/70 text-[10px] bg-white/50 px-2 py-1 rounded">
+                    <em>Rajah 1.</em> Latar belakang fasiliti penjagaan (Unsplash, 2024).
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Senarai Kandungan -->
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-list-ul"></i> Senarai Kandungan Pembentangan</h2>
+                
+                <div class="grid grid-cols-2 gap-8 h-full mt-4">
+                    <div class="flex flex-col gap-5">
+                        <div class="bg-white border border-slate-200 shadow-md rounded-2xl p-6 hover:border-primary transition-colors">
+                            <h3 class="text-xl font-black text-primary mb-4 flex items-center gap-3">
+                                <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                                Aspek Perundangan & Penilaian
+                            </h3>
+                            <ul class="text-base font-semibold text-slate-700 space-y-3 pl-11 w-full pr-4">
+                                <li class="border-b border-slate-100 pb-2">Kerangka Perundangan & Pendaftaran <span class="float-right text-xs bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">Slaid 3</span></li>
+                                <li class="border-b border-slate-100 pb-2">Penilaian Kesihatan Persekitaran (Borang KKM) <span class="float-right text-xs bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">Slaid 4</span></li>
+                                <li class="border-b border-slate-100 pb-2">Keputusan Sokongan Pelesenan (PKD) <span class="float-right text-xs bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">Slaid 5</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white border border-slate-200 shadow-md rounded-2xl p-6 hover:border-secondary transition-colors">
+                            <h3 class="text-xl font-black text-secondary mb-4 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                                Aspek Perubatan & Klinikal
+                            </h3>
+                            <ul class="text-base font-semibold text-slate-700 space-y-3 pl-11 w-full pr-4">
+                                <li class="border-b border-slate-100 pb-2">Kawalan Penyakit Berjangkit di Tempat Tertutup <span class="float-right text-xs bg-secondary/10 text-secondary px-2 py-0.5 rounded font-bold">Slaid 6</span></li>
+                                <li class="border-b border-slate-100 pb-2">Rawatan & Pengurusan Ubat-ubatan <span class="float-right text-xs bg-secondary/10 text-secondary px-2 py-0.5 rounded font-bold">Slaid 7</span></li>
+                                <li class="border-b border-slate-100 pb-2">Latihan Asas Pertolongan Kecemasan <span class="float-right text-xs bg-secondary/10 text-secondary px-2 py-0.5 rounded font-bold">Slaid 8</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-5">
+                        <div class="bg-white border border-slate-200 shadow-md rounded-2xl p-6 hover:border-success transition-colors">
+                            <h3 class="text-xl font-black text-success mb-4 flex items-center gap-3">
+                                <span class="bg-success text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+                                Aspek Kebersihan Persekitaran
+                            </h3>
+                            <ul class="text-base font-semibold text-slate-700 space-y-3 pl-11 w-full pr-4">
+                                <li class="border-b border-slate-100 pb-2">Standard Asrama & Tempat Tidur Klien <span class="float-right text-xs bg-success/10 text-success px-2 py-0.5 rounded font-bold">Slaid 9</span></li>
+                                <li class="border-b border-slate-100 pb-2">Standard Fasiliti & Sanitasi Tandas <span class="float-right text-xs bg-success/10 text-success px-2 py-0.5 rounded font-bold">Slaid 10</span></li>
+                                <li class="border-b border-slate-100 pb-2">Pematuhan Akta Makanan 1983 & Dapur <span class="float-right text-xs bg-success/10 text-success px-2 py-0.5 rounded font-bold">Slaid 11</span></li>
+                                <li class="border-b border-slate-100 pb-2">Kualiti Udara & Sistem Pengudaraan <span class="float-right text-xs bg-success/10 text-success px-2 py-0.5 rounded font-bold">Slaid 12</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 shadow-md rounded-2xl p-6 hover:border-accent transition-colors">
+                            <h3 class="text-xl font-black text-accent mb-4 flex items-center gap-3">
+                                <span class="bg-accent text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+                                Audit & Pelaksanaan
+                            </h3>
+                            <ul class="text-base font-semibold text-slate-700 space-y-3 pl-11 w-full pr-4">
+                                <li class="border-b border-slate-100 pb-2">Amalan Terbaik Antarabangsa (IPC WHO) <span class="float-right text-xs bg-accent/10 text-accent px-2 py-0.5 rounded font-bold">Slaid 13</span></li>
+                                <li class="border-b border-slate-100 pb-2">Struktur Pelaksanaan & Jawatankuasa <span class="float-right text-xs bg-accent/10 text-accent px-2 py-0.5 rounded font-bold">Slaid 14</span></li>
+                                <li class="border-b border-slate-100 pb-2">Senarai Semak Keseluruhan <span class="float-right text-xs bg-accent/10 text-accent px-2 py-0.5 rounded font-bold">Slaid 15</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Kerangka Perundangan -->
+        <div class="slide" id="slide3">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-gavel"></i> 1. Kerangka Perundangan & Pendaftaran</h2>
+                
+                <div class="grid grid-cols-12 gap-6 h-full mt-2">
+                    <div class="col-span-7 flex flex-col gap-5">
+                        <div class="info-card border-l-8 border-l-primary flex-grow">
+                            <div class="info-card-header"><i class="fa-solid fa-scale-balanced"></i> Akta 1983 (Pindaan 2024)</div>
+                            <p class="text-base font-bold text-danger mb-4 bg-red-50 inline-block px-3 py-1 rounded">Dikuatkuasakan: 22 Ogos 2025</p>
+                            <ul class="custom-list text-base text-slate-700 space-y-3 font-medium">
+                                <li>Memperluaskan skop rawatan meliputi penagih dadah <strong>dan penyalahguna bahan</strong> <span class="citation">(Akta Penagih Dadah, 2024)</span>.</li>
+                                <li><strong>Anjakan Paradigma:</strong> Mengubah perspektif daripada menganggap penagih sebagai penjenayah kepada klien yang memerlukan rawatan <span class="citation">(Akta Penagih Dadah, 2024)</span>.</li>
+                                <li>Menyediakan dua program rawatan rasmi:
+                                    <ul class="ml-6 mt-2 list-disc text-slate-600 space-y-1">
+                                        <li>Rawatan & Pemulihan Dalam Institusi (RPDI)</li>
+                                        <li>Rawatan & Pemulihan Dalam Komuniti (RPDK)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-span-5 flex flex-col gap-5">
+                        <div class="relative w-full h-48 rounded-xl shadow-md border border-slate-200 overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&q=80&w=800" alt="Dewan Negara" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent flex flex-col justify-end p-5">
+                                <span class="bg-danger text-white text-xs font-bold px-2 py-1 rounded w-max mb-2 uppercase tracking-wide">Berita Rasmi AADK</span>
+                                <h4 class="text-white font-bold text-lg leading-tight drop-shadow-md">Dewan Negara Lulus Sebulat Suara RUU APD (Rawatan dan Pemulihan) 1983 Pindaan 2024</h4>
+                            </div>
+                            <div class="absolute bottom-0 right-0 bg-white/70 text-dark text-[10px] px-2 py-1">
+                                <em>Rajah 2.</em> Persidangan Dewan Negara (Unsplash, 2024).
+                            </div>
+                        </div>
+                        
+                        <div class="bg-amber-50 p-5 rounded-xl border border-amber-200 shadow-sm">
+                            <h4 class="font-bold text-lg text-slate-800 mb-3 border-b border-amber-200 pb-2"><i class="fa-solid fa-file-signature text-accent"></i> Syarat Pendaftaran PPP</h4>
+                            <p class="text-base text-slate-700 font-medium mb-3">Memerlukan surat rasmi kepada Pengarah AADK Negeri <span class="citation">(AADK, 2026)</span>. Sijil pendaftaran boleh <strong>dibatalkan serta-merta</strong> sekiranya PPP gagal mematuhi terma kesihatan dan keselamatan persekitaran KKM.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Pemeriksaan Premis KKM -->
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-clipboard-list"></i> 2. Penilaian Kesihatan Persekitaran (KKM)</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Borang Pemeriksaan Kesihatan Persekitaran KKM (SPP/KPAS/KKM/1/2023) untuk Sokongan Pendaftaran Premis <span class="citation">(KKM, 2023b)</span>.</p>
+                
+                <div class="bg-primary text-white p-4 rounded-xl mb-6 flex items-center gap-5 shadow-md">
+                    <i class="fa-solid fa-magnifying-glass-chart text-5xl text-accent ml-3 drop-shadow-sm"></i>
+                    <div>
+                        <h3 class="font-black text-xl mb-1">Pemeriksaan Wajib oleh Pejabat Kesihatan Daerah (PKD)</h3>
+                        <p class="text-base font-medium opacity-95">PKD menilai struktur fasiliti PPP berdasarkan 6 komponen di bawah <span class="citation">(KKM, 2023b)</span>. Kegagalan mematuhi standard keselamatan asas akan menyebabkan permohonan lesen <strong>TIDAK DISOKONG</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5 h-full mt-2">
+                    <div class="info-card border-t-8 border-t-primary p-5 flex flex-col justify-center">
+                        <div class="font-black text-xl text-primary mb-2"><i class="fa-solid fa-location-dot mr-2"></i> 1. Lokasi (10%)</div>
+                        <p class="text-sm font-medium text-slate-600">Bebas risiko kawasan tapak pelupusan sampah, banjir atau tanah runtuh.</p>
+                    </div>
+                    <div class="info-card border-t-8 border-t-primary p-5 flex flex-col justify-center">
+                        <div class="font-black text-xl text-primary mb-2"><i class="fa-solid fa-smog mr-2"></i> 2. Risiko Kesihatan (20%)</div>
+                        <p class="text-sm font-medium text-slate-600">Pemantauan risiko wabak berjangkit, bebas pencemaran udara, bau dan bunyi.</p>
+                    </div>
+                    <div class="info-card border-t-8 border-t-primary p-5 flex flex-col justify-center">
+                        <div class="font-black text-xl text-primary mb-2"><i class="fa-solid fa-building mr-2"></i> 3. Fasiliti Asas (20%)</div>
+                        <p class="text-sm font-medium text-slate-600">Struktur bangunan utuh, pengudaraan/pencahayaan, & kepadatan ruang dipatuhi.</p>
+                    </div>
+                    <div class="info-card border-t-8 border-t-primary p-5 flex flex-col justify-center">
+                        <div class="font-black text-xl text-primary mb-2"><i class="fa-solid fa-faucet-drip mr-2"></i> 4. Sanitasi (20%)</div>
+                        <p class="text-sm font-medium text-slate-600">Bekalan air terawat, bilangan tandas ikut nisbah, pengurusan sisa kumbahan bersih.</p>
+                    </div>
+                    <div class="info-card border-t-8 border-t-danger p-5 bg-red-50 flex flex-col justify-center">
+                        <div class="font-black text-xl text-danger mb-2"><i class="fa-solid fa-mosquito mr-2"></i> 5. Vektor (20%)</div>
+                        <p class="text-sm font-bold text-red-900">Syarat Mutlak: SIFAR pembiakan nyamuk Aedes, hurungan lalat, lipas, dan najis tikus.</p>
+                    </div>
+                    <div class="info-card border-t-8 border-t-primary p-5 flex flex-col justify-center">
+                        <div class="font-black text-xl text-primary mb-2"><i class="fa-solid fa-kit-medical mr-2"></i> 6. Kecemasan (10%)</div>
+                        <p class="text-sm font-medium text-slate-600">Peti kecemasan diselenggara, alat pemadam api, dan patuh larangan merokok.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Keputusan Pemeriksaan -->
+        <div class="slide" id="slide5">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-file-contract"></i> 3. Keputusan Sokongan Pelesenan (PKD)</h2>
+                <p class="text-base text-slate-600 mb-8 border-b pb-3 font-medium">Berdasarkan markah penilaian 6 komponen utama Borang Kesihatan Persekitaran SPP/KPAS/KKM <span class="citation">(KKM, 2023b)</span>.</p>
+
+                <div class="grid grid-cols-12 gap-10 h-full">
+                    <div class="col-span-5 flex flex-col">
+                        <h3 class="font-black text-primary text-2xl mb-6">Skala Gred KKM:</h3>
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-5 bg-emerald-50 border-2 border-emerald-200 p-4 rounded-xl shadow-sm">
+                                <div class="bg-emerald-600 text-white font-black px-4 py-2 rounded-lg text-xl w-32 text-center shadow-inner">Optima</div>
+                                <div class="text-emerald-900 font-black text-xl">90% - 100%</div>
+                            </div>
+                            <div class="flex items-center gap-5 bg-blue-50 border-2 border-blue-200 p-4 rounded-xl shadow-sm">
+                                <div class="bg-blue-600 text-white font-black px-4 py-2 rounded-lg text-xl w-32 text-center shadow-inner">Baik</div>
+                                <div class="text-blue-900 font-black text-xl">>75% - 90%</div>
+                            </div>
+                            <div class="flex items-center gap-5 bg-amber-50 border-2 border-amber-200 p-4 rounded-xl shadow-sm">
+                                <div class="bg-amber-500 text-white font-black px-4 py-2 rounded-lg text-xl w-32 text-center shadow-inner">Memuaskan</div>
+                                <div class="text-amber-900 font-black text-xl">50% - <75%</div>
+                            </div>
+                            <div class="flex items-center gap-5 bg-rose-50 border-2 border-rose-200 p-4 rounded-xl shadow-sm">
+                                <div class="bg-rose-600 text-white font-black px-4 py-2 rounded-lg text-base w-32 text-center leading-tight shadow-inner">Tidak<br>Memuaskan</div>
+                                <div class="text-rose-900 font-black text-xl">Kurang 50%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-7 flex flex-col">
+                        <h3 class="font-black text-primary text-2xl mb-6">Tindakan Keputusan Sokongan:</h3>
+                        <div class="info-card border-none bg-white shadow-lg p-8">
+                            <ol class="list-decimal pl-6 text-lg space-y-6 font-bold text-slate-800">
+                                <li class="border-b border-slate-100 pb-3">
+                                    <span class="text-emerald-600">Menyokong permohonan tersebut sepenuhnya</span>
+                                    <p class="text-sm text-slate-500 font-medium mt-1 leading-snug">(Bagi premis yang mencapai tahap markah Optima atau Baik).</p>
+                                </li>
+                                <li class="border-b border-slate-100 pb-3">
+                                    <span class="text-amber-600">Menyokong permohonan bersyarat</span>
+                                    <p class="text-sm text-slate-500 font-medium mt-1 leading-snug">(Sokongan diberi dengan arahan amaran penambahbaikan dalam tempoh masa tertentu).</p>
+                                </li>
+                                <li>
+                                    <span class="text-rose-600 text-xl font-black uppercase drop-shadow-sm">Tidak Menyokong Permohonan</span>
+                                    <p class="text-sm text-rose-800 bg-rose-50 p-2 rounded mt-2 font-medium leading-snug">(Permohonan ditolak jika premis gagal elemen kelulusan wajib seperti pembiakan nyamuk, kesesakan asrama yang melampau, atau tahap kotoran yang ekstrem).</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Aspek Perubatan - Kawalan Jangkitan -->
+        <div class="slide" id="slide6">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-virus-covid"></i> 4. Aspek Perubatan: Kawalan Penyakit Berjangkit</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Adaptasi Polisi dan Prosedur Kawalan Jangkitan KKM (Edisi Ke-3) bagi mencegah penularan wabak di persekitaran tempat tertutup dan berkelompok (<em>congregate setting</em>) seperti asrama pemulihan <span class="citation">(KKM, 2019)</span>.</p>
+                
+                <div class="grid grid-cols-3 gap-6 h-full">
+                    <!-- Kebersihan Tangan -->
+                    <div class="bg-teal-50 border-2 border-teal-200 rounded-xl p-6 flex flex-col items-center text-center shadow-sm">
+                        <div class="w-20 h-20 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner border border-teal-200">
+                            <i class="fa-solid fa-hands-bubbles"></i>
+                        </div>
+                        <h3 class="font-black text-teal-800 text-xl mb-4">Kebersihan Tangan</h3>
+                        <p class="text-base font-medium text-teal-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-teal-500 mr-2"></i> Amalkan Protokol 5 Momen Kebersihan Tangan <span class="citation">(WHO, 2024)</span>.</p>
+                        <p class="text-base font-medium text-teal-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-teal-500 mr-2"></i> Penggunaan <em>alcohol-based hand rub</em> atau air & sabun secara konsisten.</p>
+                        <p class="text-base font-medium text-teal-900 text-left w-full"><i class="fa-solid fa-check-circle text-teal-500 mr-2"></i> Audit kepatuhan pembersihan tangan mesti dijalankan.</p>
+                    </div>
+                    
+                    <!-- APD -->
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-6 flex flex-col items-center text-center shadow-sm">
+                        <div class="w-20 h-20 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner border border-sky-200">
+                            <i class="fa-solid fa-mask-face"></i>
+                        </div>
+                        <h3 class="font-black text-sky-800 text-xl mb-4">Pelindung Diri (APD)</h3>
+                        <p class="text-base font-medium text-sky-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-sky-500 mr-2"></i> Penggunaan sarung tangan & topeng muka oleh kakitangan bertugas apabila mengendali kes disyaki berjangkit.</p>
+                        <p class="text-base font-medium text-sky-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-sky-500 mr-2"></i> <strong>Wajib bagi klien bergejala</strong> (seperti batuk/selesema) memakai pelitup muka (mask) untuk kawalan sumber.</p>
+                        <p class="text-base font-medium text-sky-900 text-left w-full"><i class="fa-solid fa-check-circle text-sky-500 mr-2"></i> Patuhi protokol pembuangan sisa cemar / klinikal <span class="citation">(KKM, 2019)</span>.</p>
+                    </div>
+
+                    <!-- Persekitaran & Surveillance -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-6 flex flex-col items-center text-center shadow-sm">
+                        <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner border border-amber-200">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3 class="font-black text-amber-800 text-xl mb-4">Sistem Pemantauan</h3>
+                        <p class="text-base font-medium text-amber-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-amber-500 mr-2"></i> <strong>Sistem Daftar Keluar/Masuk:</strong> Amat penting bagi pengesanan kontak sekiranya berlaku wabak <span class="citation">(KKM, 2019)</span>.</p>
+                        <p class="text-base font-medium text-amber-900 mb-3 text-left w-full"><i class="fa-solid fa-check-circle text-amber-500 mr-2"></i> Pembersihan & disinfeksi asrama secara rutin sistematik.</p>
+                        <p class="text-base font-medium text-amber-900 text-left w-full"><i class="fa-solid fa-check-circle text-amber-500 mr-2"></i> Pelaporan wajib kes berjangkit kepada KKM untuk tindakan pantas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Pengurusan Ubat -->
+        <div class="slide" id="slide7">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-pills"></i> 5. Rawatan & Pengurusan Ubat-ubatan</h2>
+                
+                <div class="grid grid-cols-12 gap-8 h-full mt-2">
+                    <div class="col-span-7 flex flex-col gap-6">
+                        <div class="info-card flex flex-col">
+                            <div class="info-card-header text-xl"><i class="fa-solid fa-puzzle-piece"></i> Rawatan Holistik Berasaskan Bukti</div>
+                            <p class="text-base text-slate-700 font-medium mb-5">Pelan rawatan individu wajib merangkumi komponen pemulihan menyeluruh, bukan sekadar penahanan fizikal <span class="citation">(Akta Penagih Dadah, 2024)</span>.</p>
+                            
+                            <div class="grid grid-cols-2 gap-4 flex-grow">
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-user-shield text-primary text-xl w-6"></i> Detoksifikasi Klinikal</div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-brain text-accent text-xl w-6"></i> Sokongan Psikologi</div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-dumbbell text-success text-xl w-6"></i> Fizikal & Disiplin</div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-tools text-orange-600 text-xl w-6"></i> Latihan Vokasional</div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-pray text-purple-600 text-xl w-6"></i> Agama / Kerohanian</div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-base font-bold flex items-center gap-3"><i class="fa-solid fa-handshake-angle text-teal-600 text-xl w-6"></i> Integrasi Komuniti</div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-200">
+                                <p class="text-xs font-bold text-slate-500 mb-1">Rujukan (Slaid 7):</p>
+                                <ul class="text-xs text-slate-600 space-y-1 pl-4" style="text-indent: -1rem;">
+                                    <li>Akta Penagih Dadah dan Penyalahguna Bahan (Rawatan dan Pemulihan) 1983 (Pindaan 2024). Kerajaan Malaysia.</li>
+                                    <li>Kementerian Kesihatan Malaysia. (2019). <em>Policies and procedures on infection prevention and control</em> (Edisi ke-3).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-5 flex flex-col gap-4">
+                        <div class="bg-primary text-white rounded-xl shadow-lg p-6 border-none h-full flex flex-col justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-prescription-bottle-medical absolute -right-10 -bottom-10 text-9xl opacity-10"></i>
+                            
+                            <h3 class="font-black text-2xl mb-6 border-b border-white/20 pb-4 relative z-10"><i class="fa-solid fa-capsules mr-2"></i> Pengurusan Ubat Klien</h3>
+                            
+                            <ul class="text-base font-medium space-y-4 relative z-10 flex-grow">
+                                <li class="flex gap-4 items-start"><i class="fa-solid fa-user-doctor mt-1 text-accent text-xl"></i> <span><strong>Ubat Preskripsi Sahaja:</strong> Memandangkan tidak semua PPP mempunyai staf klinikal, pengurusan terhad kepada ubat yang <strong>telah dipreskripsikan oleh doktor bertauliah</strong> untuk klien tersebut.</span></li>
+                                <li class="flex gap-4 items-start"><i class="fa-solid fa-lock mt-1 text-accent text-xl"></i> <span><strong>Penyimpanan Khas:</strong> Ubat terkawal klien seperti <em>Metadon</em> & ubat <em>Psikiatri</em> mesti disimpan dlm kabinet dwi-kunci (double-locked).</span></li>
+                                <li class="flex gap-4 items-start"><i class="fa-solid fa-eye mt-1 text-accent text-xl"></i> <span><strong>Pemerhatian (DOT):</strong> Penyelia / petugas wajib memantau dan memastikan klien menelan ubat di hadapan mereka bagi mengelak disorok (<em>pouching</em>).</span></li>
+                                <li class="flex gap-4 items-start"><i class="fa-solid fa-file-signature mt-1 text-accent text-xl"></i> <span><strong>Buku Log:</strong> Dokumentasi ubat klien direkod teliti berserta kesan sampingan.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: First Aid -->
+        <div class="slide" id="slide8">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-truck-medical"></i> 6. Latihan Asas Pertolongan Kecemasan</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Berpandukan <em>Basic Life Support Training Manual (Edisi Ke-2, 2023) KKM</em> <span class="citation">(KKM, 2023a)</span>.</p>
+                
+                <div class="grid grid-cols-12 gap-8 h-full mt-2">
+                    <div class="col-span-5 flex flex-col gap-6">
+                        <div class="relative w-full h-56 rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                            <img src="https://united-daily.sgp1.digitaloceanspaces.com/21577/conversions/250508kkk02a-fhd.jpg" alt="Latihan CPR" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-0 left-0 bg-dark/70 text-white text-[10px] px-2 py-1 w-full text-right">
+                                <em>Rajah 3.</em> Latihan amali teknik tekanan dada (CPR) (United Daily, 2024).
+                            </div>
+                        </div>
+                        
+                        <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                            <i class="fa-solid fa-certificate absolute -right-4 -bottom-4 text-7xl opacity-10 text-rose-600"></i>
+                            <h3 class="font-black text-rose-800 text-xl mb-2 relative z-10">Pembaharuan Sijil BLS</h3>
+                            <p class="text-base text-rose-900 font-medium relative z-10">Sijil latihan <em>Basic Life Support</em> (CPR & AED) mempunyai tempoh sah laku <strong>selama 3 tahun sahaja</strong> <span class="citation">(KKM, 2023a)</span>. Latihan mesti daripada agensi bertauliah.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-span-7">
+                        <div class="info-card">
+                            <div class="info-card-header text-xl"><i class="fa-solid fa-book-medical"></i> Komponen Kesiapsiagaan Fasiliti</div>
+                            <ul class="custom-list text-lg text-slate-800 space-y-4 font-medium mt-4">
+                                <li><strong>Keperluan Minima Kakitangan:</strong>
+                                    <p class="text-base text-slate-600 ml-7 mt-1">Sekurang-kurangnya <strong>2 orang kakitangan terlatih BLS</strong> perlu berada di premis pada setiap masa (merangkumi syif malam) <span class="citation">(KKM, 2023a)</span>.</p>
+                                </li>
+                                <li><strong>Komponen Penting:</strong>
+                                    <ul class="ml-7 mt-2 list-disc text-base text-slate-600 space-y-1">
+                                        <li>Teknik tekanan dada (CPR) berkualiti tinggi.</li>
+                                        <li>Penggunaan <em>Automated External Defibrillator (AED)</em> (Sebagai tambahan).</li>
+                                        <li>Pengurusan laluan udara (Bantuan Tersedak/Heimlich).</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Sistem Kecemasan Asas:</strong>
+                                    <p class="text-base text-slate-600 ml-7 mt-1">Peti kecemasan lengkap (tiada ubat oral) dan wujud sistem panggilan/talian kecemasan 24 jam.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Kebersihan Bilik -->
+        <div class="slide" id="slide9">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-bed"></i> 7. Standard Asrama & Tempat Tidur Klien</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Adaptasi standard fasiliti kesihatan <span class="citation">(KKM, 2024)</span> untuk kesesuaian persekitaran asrama pemulihan (PPP).</p>
+                
+                <div class="grid grid-cols-12 gap-8 h-full">
+                    <div class="col-span-5 flex flex-col gap-5">
+                        <div class="relative w-full h-48 rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800" alt="Asrama Pemulihan Bersih" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 bg-dark/70 text-white text-[10px] px-2 py-1 w-full text-right">
+                                <em>Rajah 4.</em> Contoh susun atur asrama yang sistematik (Unsplash, 2024).
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-primary/10 border-2 border-primary/30 rounded-xl p-4 text-center flex flex-col justify-center">
+                                <div class="text-3xl font-black text-primary mb-1">6 m²</div>
+                                <p class="text-sm font-bold text-slate-700 leading-tight">Ruang Minimum<br>Per Klien <span class="citation font-normal"><br>(KKM, 2024)</span></p>
+                            </div>
+                            <div class="bg-accent/10 border-2 border-accent/30 rounded-xl p-4 text-center flex flex-col justify-center">
+                                <div class="text-3xl font-black text-accent mb-1">1.2 m</div>
+                                <p class="text-sm font-bold text-slate-700 leading-tight">Jarak Antara Katil<br><span class="citation font-normal text-xs text-accent/90">(KKM, 2024)</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-7">
+                        <div class="info-card">
+                            <div class="info-card-header text-xl"><i class="fa-solid fa-mattress-pillow"></i> Spesifikasi & Protokol Asrama Klien</div>
+                            <div class="flex flex-col gap-6 mt-4">
+                                <div>
+                                    <h4 class="font-black text-lg text-slate-800 mb-2 border-l-4 border-primary pl-3">Kelengkapan Asas (Bukan Klinikal)</h4>
+                                    <ul class="text-base font-medium text-slate-700 space-y-2 list-disc pl-6">
+                                        <li>Katil bujang (<em>single</em>) atau katil bertingkat (<em>bunk bed</em>) yang kukuh dan mempunyai penghadang keselamatan.</li>
+                                        <li>Tilam dilapisi balutan kalis air (<em>waterproof</em>) untuk mengelakkan serapan cecair dan pembiakan pepijat/hama.</li>
+                                        <li>Loker atau almari simpanan peribadi disediakan untuk setiap klien.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-black text-lg text-slate-800 mb-2 border-l-4 border-accent pl-3">Jadual Sanitasi & Kebersihan</h4>
+                                    <ul class="text-base font-medium text-slate-700 space-y-2 list-disc pl-6">
+                                        <li>Penukaran cadar dan sarung bantal <strong>sekurang-kurangnya setiap 3 hari</strong> <span class="citation">(KKM, 2024)</span>.</li>
+                                        <li>Penjemuran tilam di bawah cahaya matahari secara mingguan.</li>
+                                        <li>Lantai asrama disapu dan dimop <strong>minima 2 kali sehari</strong> <span class="citation">(KKM, 2024)</span>.</li>
+                                        <li>Permukaan yang kerap disentuh (tombol pintu, susur tangga) disanitasi 3-4 kali sehari.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Kebersihan Tandas -->
+        <div class="slide" id="slide10">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-toilet"></i> 8. Standard Fasiliti & Kebersihan Tandas</h2>
+                
+                <div class="grid grid-cols-12 gap-8 h-full mt-4">
+                    <div class="col-span-4 flex flex-col gap-6">
+                        <div class="bg-gradient-to-br from-primary to-cyan-600 text-white rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-lg relative overflow-hidden h-48">
+                            <i class="fa-solid fa-restroom absolute -left-4 -bottom-4 text-8xl text-white/10"></i>
+                            <div class="text-6xl font-black mb-2 drop-shadow-md">1 : 4</div>
+                            <p class="text-lg font-bold">Nisbah Wajib KKM:<br>1 Tandas : 4 Katil <span class="citation font-normal text-sm"><br>(KKM, 2024)</span></p>
+                        </div>
+                        <div class="bg-amber-100 border-2 border-amber-300 rounded-xl p-5 text-center shadow-sm">
+                            <i class="fa-solid fa-person-half-dress text-3xl text-amber-600 mb-2"></i>
+                            <p class="text-lg font-black text-amber-800 leading-tight">Tandas Kakitangan<br>Mesti Berasingan Jantina</p>
+                        </div>
+                    </div>
+
+                    <div class="col-span-8 info-card">
+                        <div class="grid grid-cols-2 gap-8 h-full">
+                            <div>
+                                <div class="info-card-header text-lg"><i class="fa-solid fa-wheelchair"></i> Spesifikasi Struktur</div>
+                                <ul class="custom-list text-base font-medium text-slate-700 space-y-3">
+                                    <li>Bukaan pintu lebar <strong>&ge; 0.9m</strong> dan direka <strong>tidak membuka ke dalam</strong> (senang dibuka jika kes kecemasan/klien rebah) <span class="citation">(KKM, 2024)</span>.</li>
+                                    <li>Mempunyai kemudahan mesra kerusi roda (OKU).</li>
+                                    <li>Dilengkapi <strong>bar pegangan (grab bars)</strong> keselamatan.</li>
+                                    <li>Bekas sampah bertutup (pedal bin) dan pelapik plastik.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="info-card-header text-lg"><i class="fa-solid fa-spray-can-sparkles"></i> Protokol Sanitasi Ketat</div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4 shadow-inner">
+                                    <div class="flex justify-between items-center mb-3 border-b pb-2">
+                                        <span class="text-base font-bold text-slate-700">Kekerapan Cuci:</span>
+                                        <span class="text-sm font-bold text-danger bg-red-100 px-3 py-1.5 rounded-md shadow-sm">Setiap 2 Jam</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-base font-bold text-slate-700">Bahan Disinfeksi:</span>
+                                        <span class="text-sm font-bold text-primary bg-blue-100 px-3 py-1.5 rounded-md shadow-sm">3 Kali Sehari</span>
+                                    </div>
+                                </div>
+                                <ul class="text-base font-medium text-slate-700 list-disc pl-5 space-y-2">
+                                    <li>Pemeriksaan berterusan bekalan cecair sabun & tisu tandas <span class="citation">(KKM, 2024)</span>.</li>
+                                    <li>Wajib pasang kipas ekzos (exhaust fan) untuk kawalan bau.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Dapur -->
+        <div class="slide" id="slide11">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-utensils"></i> 9. Pematuhan Akta Makanan 1983 & Penilaian Premis</h2>
+                
+                <div class="bg-red-50 border-l-8 border-red-500 p-4 rounded-xl mb-5 shadow-sm flex items-center gap-5">
+                    <div class="bg-red-600 text-white font-black px-5 py-2 rounded-lg text-3xl shadow-inner whitespace-nowrap">< 65%</div>
+                    <p class="text-base font-bold text-red-900 leading-tight">PENGUATKUASAAN WAJIB (Dasar Baharu 2026): Premis dapur yang mendapat markah penilaian <strong>di bawah 65%</strong> akan diarah <strong>TUTUP</strong> operasi di bawah Seksyen 11, Akta Makanan 1983 <span class="citation">(Akta Makanan 1983, 1983; KKM, 2025)</span>.</p>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6 h-full">
+                    <div class="col-span-5">
+                        <div class="relative w-full h-full min-h-[200px] rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                            <img loading="lazy" src="https://unitedacademy.com.my/wp-content/uploads/2025/08/kursus-pengendali-makanan-shah-alam.webp" alt="Kursus Pengendali Makanan di United Academy Shah Alam" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 bg-dark/70 text-white text-[10px] px-2 py-1 w-full text-right">
+                                <em>Rajah 5.</em> Sesi Kursus Latihan Pengendali Makanan (United Academy, 2025).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-7 flex flex-col gap-5">
+                        <div class="bg-white border-2 border-slate-200 rounded-xl p-6 shadow-sm h-full hover:border-primary transition-colors">
+                            <h4 class="font-black text-xl text-primary mb-3 border-b-2 border-slate-100 pb-2"><i class="fa-solid fa-user-shield mr-2"></i> Penilaian Pengendali Makanan</h4>
+                            <p class="text-sm text-slate-500 mb-2 italic">Penyumbang markah demerit tertinggi jika gagal dipatuhi:</p>
+                            <ul class="text-base font-semibold text-slate-700 list-disc pl-5 space-y-2">
+                                <li><strong>Vaksinasi Anti-Tifoid:</strong> Wajib berserta rekod <span class="citation">(Peraturan-Peraturan Kebersihan Makanan 2009, 2009)</span>.</li>
+                                <li><strong>Latihan Pengendali Makanan:</strong> Lulus sijil LPM dari institusi diiktiraf.</li>
+                                <li><strong>Amalan Kebersihan Diri:</strong> Kuku pendek, dilarang merokok, dan dilarang memakai perhiasan (cincin/gelang/jam).</li>
+                                <li><strong>Pakaian Pelindung Diri (PPE):</strong> Pemakaian apron bersih, kasut bertutup, dan penutup kepala (hairnet).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-200 rounded-xl p-5 shadow-sm h-full hover:border-primary transition-colors">
+                            <h4 class="font-black text-xl text-primary mb-3 border-b-2 border-slate-100 pb-2"><i class="fa-solid fa-sink mr-2"></i> Fasiliti & 3 Zon Dapur</h4>
+                            <ul class="text-base font-semibold text-slate-700 space-y-3 mt-2">
+                                <li class="flex items-start gap-3 bg-red-50/50 p-2 rounded">
+                                    <i class="fa-solid fa-faucet-drip text-blue-500 mt-1 text-xl w-6"></i> 
+                                    <span><strong>Bekalan Air/Ais Selamat:</strong> Premis akan terus DITUTUP jika sumber air/ais didapati tidak selamat <span class="citation">(KKM, 2025)</span>.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-plate-wheat text-success mt-1 text-xl w-6"></i> 
+                                    <span><strong>Pengasingan 3 Zon:</strong> Zon Bersih (RTE), Zon Kotor (Pencucian), dan Zon Simpanan Suhu Terkawal.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Pengudaraan -->
+        <div class="slide" id="slide12">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-wind"></i> 10. Kualiti Udara & Pengudaraan (Ventilation)</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Garis Panduan Pengudaraan Fasiliti Kesihatan Untuk Mengurangkan Patogen Pernafasan <span class="citation">(KKM, 2021)</span>.</p>
+                
+                <div class="grid grid-cols-4 gap-4 mb-6">
+                    <div class="metric-box py-6">
+                        <div class="metric-value text-3xl">20-24°C</div>
+                        <p class="text-sm font-bold text-slate-600 mt-2">Suhu Dalaman <span class="citation font-normal"><br>(KKM, 2021)</span></p>
+                    </div>
+                    <div class="metric-box py-6">
+                        <div class="metric-value text-3xl text-blue-500">40-60%</div>
+                        <p class="text-sm font-bold text-slate-600 mt-2">Kelembapan Udara <span class="citation font-normal"><br>(KKM, 2021)</span></p>
+                    </div>
+                    <div class="metric-box py-6">
+                        <div class="metric-value text-3xl text-amber-500">< 1000</div>
+                        <p class="text-sm font-bold text-slate-600 mt-2">CO₂ (ppm) <span class="citation font-normal"><br>(KKM, 2021)</span></p>
+                    </div>
+                    <div class="metric-box py-6 border-success bg-green-50">
+                        <div class="metric-value text-3xl text-success">6-12</div>
+                        <p class="text-sm font-bold text-slate-600 mt-2">Tukar Udara Sejam (ACH) <span class="citation font-normal"><br>(KKM, 2021)</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 h-full">
+                    <div class="info-card">
+                        <div class="info-card-header text-lg"><i class="fa-solid fa-building"></i> Struktur Ventilasi Semula Jadi</div>
+                        <ul class="text-base font-medium text-slate-700 space-y-3">
+                            <li><strong>Ketinggian Siling Minimum:</strong>
+                                <ul class="list-disc ml-6 mt-1 text-slate-600">
+                                    <li>Bilik berhawa dingin: <strong>2.4 meter</strong></li>
+                                    <li>Bilik biasa (tingkap): <strong>3.0 meter</strong></li>
+                                </ul>
+                            </li>
+                            <li>Bukaan tingkap wajib <strong>minimum 10% daripada keluasan lantai</strong> <span class="citation">(KKM, 2021)</span>.</li>
+                            <li>Ventilasi silang (cross-ventilation) yang berkesan.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-header text-lg"><i class="fa-solid fa-fan"></i> Sistem Mekanikal (Penghawa Dingin)</div>
+                        <ul class="text-base font-medium text-slate-700 space-y-3">
+                            <li>Digalakkan sistem penapis <strong>HEPA filter</strong> bagi asrama tertutup penuh.</li>
+                            <li>Kawal arah aliran udara supaya tidak menghala dari kawasan kotor (tandas) ke katil klien.</li>
+                            <li>Penyelenggaraan dan pembersihan bilah kipas/penapis secara berjadual (elak debu PM2.5).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: WHO Amalan Terbaik -->
+        <div class="slide" id="slide13">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-globe"></i> 11. Amalan Terbaik Antarabangsa (IPC)</h2>
+                <p class="text-base text-slate-600 mb-6 border-b pb-3 font-medium">Berdasarkan <em>Global Strategy on Infection Prevention and Control (IPC)</em> <span class="citation">(WHO, 2024)</span>.</p>
+                
+                <div class="bg-gradient-to-r from-primary to-secondary text-white p-6 rounded-xl mb-8 flex items-center gap-6 shadow-lg">
+                    <i class="fa-solid fa-bullseye text-5xl text-accent p-2 bg-white/10 rounded-lg"></i>
+                    <div>
+                        <h3 class="font-black text-xl mb-2">Fokus Strategi Pertubuhan Kesihatan Sedunia 2024</h3>
+                        <p class="text-base font-medium opacity-95">Menjadikan IPC sebagai pusat kesiapsiagaan bahaya jangkitan, membendung "beban senyap" penularan penyakit di fasiliti penjagaan, dan menguatkan daya tahan bangunan <span class="citation">(WHO, 2024)</span>.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 h-full">
+                    <div class="info-card border-t-8 border-t-success shadow-md">
+                        <div class="info-card-header text-xl"><i class="fa-solid fa-shield-halved text-success"></i> Prinsip Standard Universal</div>
+                        <p class="text-base text-slate-600 mb-4 font-semibold">Langkah pencegahan asas untuk SEMUA klien pada SETIAP masa:</p>
+                        <ul class="text-base font-medium text-slate-700 space-y-2 list-disc pl-6">
+                            <li>Disiplin kebersihan tangan yang tinggi staf & klien.</li>
+                            <li>SOP kerja pembersihan klinikal.</li>
+                            <li>Pengurusan dan sanitasi persekitaran sisa secara selamat.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card border-t-8 border-t-danger shadow-md">
+                        <div class="info-card-header text-xl"><i class="fa-solid fa-biohazard text-danger"></i> Asas Transmisi (Wabak Dikesan)</div>
+                        <p class="text-base text-slate-600 mb-4 font-semibold">Protokol diaktifkan serta-merta jika penyakit berjangkit disahkan <span class="citation">(WHO, 2024)</span>:</p>
+                        <ul class="text-base font-medium text-slate-700 space-y-2 list-disc pl-6">
+                            <li><strong>Airborne (Udara):</strong> Topeng N95, pengasingan (Tibi).</li>
+                            <li><strong>Droplet (Titisan):</strong> Penjarakan katil, mask (Influenza).</li>
+                            <li><strong>Contact (Sentuhan):</strong> Isolasi total, sarung tangan, larangan kongsi barang peribadi (Scabies/Kudis Buta).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Pelaksanaan & Pemantauan -->
+        <div class="slide" id="slide14">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-sitemap"></i> 12. Struktur Pelaksanaan & Pemantauan</h2>
+                
+                <div class="grid grid-cols-3 gap-6 h-full mt-4">
+                    <!-- Organisasi -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="bg-primary text-white p-5 font-black text-center text-lg flex flex-col items-center justify-center gap-3">
+                            <i class="fa-solid fa-users-gear text-4xl text-white/80"></i> Jawatankuasa Jangkitan
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <p class="text-base text-slate-800 mb-4 font-bold border-b pb-2">Penubuhan Pasukan Khas <span class="citation font-normal">(KKM, 2019)</span>:</p>
+                            <ul class="text-base font-medium text-slate-600 list-disc pl-5 space-y-3">
+                                <li><strong>Pengerusi:</strong> Pengurus PPP.</li>
+                                <li><strong>Ahli:</strong> Penyelaras perubatan, penyelia asrama, unit <em>housekeeping</em>.</li>
+                                <li>Bermesyuarat secara <strong>bulanan</strong>.</li>
+                                <li>Menyediakan pelaporan isu berjangkit berterusan kepada AADK.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Audit -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="bg-secondary text-white p-5 font-black text-center text-lg flex flex-col items-center justify-center gap-3">
+                            <i class="fa-solid fa-clipboard-check text-4xl text-white/80"></i> Audit KKM Berjadual
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <p class="text-base text-slate-800 mb-4 font-bold border-b pb-2">Kekerapan Pengauditan <span class="citation font-normal">(KKM, 2019)</span>:</p>
+                            <ul class="text-base font-medium text-slate-600 list-disc pl-5 space-y-3">
+                                <li>Kebersihan persekitaran (Setiap <strong>Bulan</strong>).</li>
+                                <li>Audit kepatuhan SOP kawalan jangkitan (Setiap <strong>3 Bulan</strong>).</li>
+                                <li>Merekod laporan insiden & melaksanakan pelan pembetulan (CAPA).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Latihan -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                        <div class="bg-accent text-white p-5 font-black text-center text-lg flex flex-col items-center justify-center gap-3">
+                            <i class="fa-solid fa-chalkboard-user text-4xl text-white/80"></i> Latihan & Pendidikan
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <p class="text-base text-slate-800 mb-4 font-bold border-b pb-2">Kompetensi Staf PPP:</p>
+                            <ul class="text-base font-medium text-slate-600 list-disc pl-5 space-y-3">
+                                <li>Orientasi wajib bagi kakitangan dan penyelia yang baharu.</li>
+                                <li>Latihan *Refresher* <strong>tahunan</strong> untuk pengurusan sisa klinikal & bantuan CPR.</li>
+                                <li>Simulasi kecemasan kesihatan berkala bersama klien.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Checklist -->
+        <div class="slide" id="slide15">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-list-check"></i> 13. Senarai Semak Pematuhan Keseluruhan</h2>
+                
+                <div class="grid grid-cols-3 gap-6 h-full mt-4">
+                    <!-- Aspek Perubatan -->
+                    <div class="info-card bg-slate-50 border-slate-300 shadow-sm flex flex-col">
+                        <div class="info-card-header text-lg bg-white p-3 rounded-lg border border-slate-200 shadow-sm"><i class="fa-solid fa-stethoscope"></i> Aspek Perubatan</div>
+                        <ul class="space-y-4 mt-5 text-base text-slate-700 font-semibold px-2">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-success text-2xl"></i> Polisi kawalan jangkitan dilaksanakan.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-success text-2xl"></i> Kakitangan CPR/BLS sah (min. 2 orang).</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-success text-2xl"></i> Kabinet ubat dwi-kunci & pendispensan oleh PPP sah.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-success text-2xl"></i> Protokol saringan kesihatan klien diwujudkan.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Aspek Kebersihan -->
+                    <div class="info-card bg-slate-50 border-slate-300 shadow-sm flex flex-col">
+                        <div class="info-card-header text-lg bg-white p-3 rounded-lg border border-slate-200 shadow-sm"><i class="fa-solid fa-broom"></i> Aspek Kebersihan</div>
+                        <ul class="space-y-4 mt-5 text-base text-slate-700 font-semibold px-2">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-primary text-2xl"></i> Standard ruang 6m² asrama dipatuhi.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-primary text-2xl"></i> Dapur PPP lulus Borang Kesihatan Persekitaran (>= 65%).</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-primary text-2xl"></i> Dapur mematuhi 3 zon kebersihan Makanan.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-primary text-2xl"></i> Sistem pengudaraan asrama (ACH) mencukupi.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dokumentasi -->
+                    <div class="info-card bg-slate-50 border-slate-300 shadow-sm flex flex-col">
+                        <div class="info-card-header text-lg bg-white p-3 rounded-lg border border-slate-200 shadow-sm"><i class="fa-solid fa-folder-open"></i> Dokumentasi Rasmi</div>
+                        <ul class="space-y-4 mt-5 text-base text-slate-700 font-semibold px-2">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-accent text-2xl"></i> Rekod latihan/Tifoid staf dikemaskini.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-accent text-2xl"></i> Log pembersihan & disinfeksi bangunan lengkap.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-accent text-2xl"></i> Buku log ubat klien & insiden kecemasan.</li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-square-check text-accent text-2xl"></i> Sijil perniagaan dan pelan susun atur dipapar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Kesimpulan -->
+        <div class="slide" id="slide16">
+            <div class="slide-content flex flex-col justify-center items-center h-full text-center px-16">
+                <div class="bg-primary/10 p-8 rounded-full mb-8 border border-primary/20">
+                    <i class="fa-solid fa-handshake-angle text-8xl text-primary drop-shadow-md"></i>
+                </div>
+                <h2 class="text-4xl font-black text-slate-800 mb-8 tracking-tight">Kesimpulan & Aspirasi Bersama</h2>
+                
+                <p class="text-xl text-slate-700 max-w-4xl leading-relaxed mb-10 font-medium">
+                    Pengurusan Pusat Pemulihan Persendirian (PPP) bukan sekadar pusat tahanan, ianya memerlukan <strong>pendekatan komprehensif</strong> yang menggabungkan aspek perubatan dan sanitasi berkualiti tinggi.<br><br>
+                    Pematuhan garis panduan KKM adalah <strong>elemen kelangsungan perniagaan</strong> bagi memastikan keselamatan, kesihatan dan kemanusiaan klien terjamin.<br><br>
+                    Kerjasama erat melalui audit telus dan pendidikan berterusan merupakan <strong>kunci utama kejayaan pemulihan</strong> masyarakat kita.
+                </p>
+
+                <div class="bg-primary text-white px-10 py-5 rounded-xl font-black text-3xl shadow-xl mt-4 cursor-pointer hover:bg-cyan-800 transition-colors border-2 border-cyan-500">
+                    Sesi Soal Jawab (Q&A)
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Rujukan (APA) -->
+        <div class="slide" id="slide17">
+            <div class="slide-content">
+                <h2 class="section-title"><i class="fa-solid fa-book"></i> Senarai Rujukan Dokumen</h2>
+                
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 h-full overflow-y-auto shadow-inner">
+                    <ul class="text-sm text-slate-700 space-y-4 font-medium" style="list-style-type: none; padding-left: 2rem; text-indent: -2rem;">
+                        <li>Agensi Antidadah Kebangsaan. (2026). <em>Soalan lazim: Pusat pemulihan dadah persendirian (PPDP)</em>.</li>
+                        <li>Akta Makanan 1983 (Akta 281). (1983). Kerajaan Malaysia.</li>
+                        <li>Akta Penagih Dadah dan Penyalahguna Bahan (Rawatan dan Pemulihan) 1983 (Akta 283) (Pindaan 2024). Kerajaan Malaysia.</li>
+                        <li>Kementerian Kesihatan Malaysia. (2019). <em>Policies and procedures on infection prevention and control</em> (Edisi ke-3).</li>
+                        <li>Kementerian Kesihatan Malaysia. (2021). <em>Guideline on ventilation in healthcare setting to reduce the transmission of respiratory pathogen</em>.</li>
+                        <li>Kementerian Kesihatan Malaysia. (2023a). <em>Basic life support training manual</em> (Edisi ke-2).</li>
+                        <li>Kementerian Kesihatan Malaysia. (2023b). <em>Borang pemeriksaan kesihatan persekitaran bagi sokongan pendaftaran/perlesenan premis (SPP/KPAS/KKM/1/2023)</em>. Bahagian Kawalan Penyakit.</li>
+                        <li>Kementerian Kesihatan Malaysia. (2024). <em>Healthcare environment cleanliness audit</em> (Edisi pertama).</li>
+                        <li>Kementerian Kesihatan Malaysia. (2025). <em>Penetapan markah penilaian bagi tujuan penutupan premis makanan dan penggunaan borang pemeriksaan premis makanan berasaskan risiko</em>. Program Keselamatan dan Kualiti Makanan KKM.</li>
+                        <li>Peraturan-Peraturan Kebersihan Makanan 2009. (2009). Kerajaan Malaysia.</li>
+                        <li>World Health Organization. (2024). <em>Global strategy on infection prevention and control</em>. WHO Press.</li>
+                    </ul>
+                    <p class="text-xs text-slate-500 font-medium mt-6 pt-4 border-t border-slate-200"><em>Nota.</em> Ikon-ikon grafik dalam pembentangan ini diperoleh daripada Fonticons, Inc. (2024), <em>Font Awesome 6.4.0</em>, https://fontawesome.com.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn-nav" id="btnPrev" onclick="prevSlide()" disabled title="Sebelumnya">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="btn-nav" id="btnNext" onclick="nextSlide()" title="Seterusnya">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+
+        function updateSlide() {
+            slides.forEach((slide) => {
+                slide.classList.remove('active');
+            });
+
+            slides[currentSlideIndex].classList.add('active');
+
+            btnPrev.disabled = currentSlideIndex === 0;
+            btnNext.disabled = currentSlideIndex === slides.length - 1;
+
+            const progress = ((currentSlideIndex + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+            slideCounter.textContent = `Slaid ${currentSlideIndex + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === 'Space') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        updateSlide();
+    </script>
+
+</body>
+</html>
